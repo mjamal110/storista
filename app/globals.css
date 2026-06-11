@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #04071a;
+    color: #fdf6dc;
+    font-family: Georgia, Cambria, "Times New Roman", serif;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: rgba(245, 217, 122, 0.25);
+    color: #fdf6dc;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #04071a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a3460;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .star {
+    position: absolute;
+    border-radius: 9999px;
+    background-color: white;
+  }
+
+  .card-glass {
+    background: rgba(13, 20, 64, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(245, 217, 122, 0.12);
+  }
+
+  .btn-primary {
+    @apply px-8 py-3 rounded-full font-serif text-night-950 bg-star-gold hover:bg-star-soft
+      transition-all duration-300 shadow-lg hover:shadow-star-gold/30 hover:scale-105
+      disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100
+      disabled:hover:shadow-none focus:outline-none focus:ring-2 focus:ring-star-gold/60;
+  }
+
+  .btn-nav {
+    @apply w-10 h-10 rounded-full flex items-center justify-center
+      bg-white/10 hover:bg-white/20 border border-white/20
+      transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed
+      focus:outline-none focus:ring-2 focus:ring-star-gold/50;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl px-4 py-3 text-star-pale placeholder-white/30
+      bg-white/5 border border-white/15 focus:border-star-gold/50
+      focus:outline-none focus:ring-2 focus:ring-star-gold/20
+      transition-all duration-200 font-serif text-base;
+  }
+
+  .label-text {
+    @apply block text-sm text-star-soft/80 mb-1.5 font-serif tracking-wide;
+  }
+}
