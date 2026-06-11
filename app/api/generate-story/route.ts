@@ -86,7 +86,7 @@ export async function POST(req: NextRequest) {
   }
 
   const model =
-    process.env.OPENROUTER_MODEL || "anthropic/claude-haiku-4-5-20251001";
+    process.env.OPENROUTER_MODEL || "openai/gpt-oss-120b:free";
 
   const prompt = buildPrompt(body);
 
